@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maruti Fronx PDI Checklist</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #1f2937;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #111827;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 8px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    input[type="checkbox"] {
+      transform: scale(1.3);
+      margin-right: 10px;
+    }
+
+    input, select, button {
+      padding: 10px;
+      margin: 8px 0;
+      width: 100%;
+      max-width: 400px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .result {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #eef2ff;
+      font-weight: bold;
+    }
+
+    .progress-box {
+      font-size: 20px;
+      font-weight: bold;
+      color: #16a34a;
+    }
+
+    .danger {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .good {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .warning {
+      background: #fef3c7;
+      color: #92400e;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Maruti Suzuki Fronx PDI Checklist</h1>
+  <p>Check every item before taking car delivery</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>PDI Progress</h2>
+    <p class="progress-box">
+      Checked: <span id="checkedCount">0</span> / <span id="totalCount">0</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Car Manufacturing Date Checker</h2>
+    <p>Enter manufacturing month and year given by dealer or decoded from VIN.</p>
+
+    <select id="carMonth">
+      <option value="">Select Month</option>
+      <option value="0">January</option>
+      <option value="1">February</option>
+      <option value="2">March</option>
+      <option value="3">April</option>
+      <option value="4">May</option>
+      <option value="5">June</option>
+      <option value="6">July</option>
+      <option value="7">August</option>
+      <option value="8">September</option>
+      <option value="9">October</option>
+      <option value="10">November</option>
+      <option value="11">December</option>
+    </select>
+
+    <input type="number" id="carYear" placeholder="Enter Year, example: 2026" />
+
+    <button onclick="checkCarManufacture()">Check Car Age</button>
+
+    <div id="carResult" class="result"></div>
+  </div>
+
+  <div class="card">
+    <h2>Tyre Manufacturing Date Checker</h2>
+    <p>Enter 4 digit tyre code. Example: <b>2625</b> means 26th week of 2025.</p>
+
+    <input type="text" id="tyreCode" maxlength="4" placeholder="Enter tyre code, example: 2625" />
+
+    <button onclick="checkTyreDate()">Check Tyre Date</button>
+
+    <div id="tyreResult" class="result"></div>
+  </div>
+
+  <div class="card">
+    <h2>Exterior Inspection</h2>
+    <label><input type="checkbox" class="check"> No scratches on body</label>
+    <label><input type="checkbox" class="check"> No dents on doors, bonnet, boot</label>
+    <label><input type="checkbox" class="check"> Paint color is same on all panels</label>
+    <label><input type="checkbox" class="check"> Door gaps are equal</label>
+    <label><input type="checkbox" class="check"> Bonnet and boot open/close properly</label>
+    <label><input type="checkbox" class="check"> Windshield and glass are not cracked</label>
+    <label><input type="checkbox" class="check"> Headlights working</label>
+    <label><input type="checkbox" class="check"> Indicators working</label>
+    <label><input type="checkbox" class="check"> Brake lights working</label>
+    <label><input type="checkbox" class="check"> Reverse light working</label>
+  </div>
+
+  <div class="card">
+    <h2>Tyres and Wheels</h2>
+    <label><input type="checkbox" class="check"> All 4 tyres are same brand</label>
+    <label><input type="checkbox" class="check"> Tyre size is correct</label>
+    <label><input type="checkbox" class="check"> No cuts or cracks on tyres</label>
+    <label><input type="checkbox" class="check"> Spare tyre available</label>
+    <label><input type="checkbox" class="check"> Jack and tool kit available</label>
+    <label><input type="checkbox" class="check"> Wheel spanner available</label>
+  </div>
+
+  <div class="card">
+    <h2>Interior Inspection</h2>
+    <label><input type="checkbox" class="check"> Seats are clean and not damaged</label>
+    <label><input type="checkbox" class="check"> Dashboard has no scratches</label>
+    <label><input type="checkbox" class="check"> Steering controls working</label>
+    <label><input type="checkbox" class="check"> Power windows working</label>
+    <label><input type="checkbox" class="check"> Door locks working</label>
+    <label><input type="checkbox" class="check"> Cabin lights working</label>
+    <label><input type="checkbox" class="check"> Boot light working</label>
+  </div>
+
+  <div class="card">
+    <h2>AC and Infotainment</h2>
+    <label><input type="checkbox" class="check"> AC cooling properly</label>
+    <label><input type="checkbox" class="check"> All blower speeds working</label>
+    <label><input type="checkbox" class="check"> Touchscreen working</label>
+    <label><input type="checkbox" class="check"> Bluetooth working</label>
+    <label><input type="checkbox" class="check"> Android Auto / Apple CarPlay working</label>
+    <label><input type="checkbox" class="check"> Speakers working</label>
+    <label><input type="checkbox" class="check"> USB charging working</label>
+  </div>
+
+  <div class="card">
+    <h2>Engine Bay</h2>
+    <label><input type="checkbox" class="check"> Engine bay is clean</label>
+    <label><input type="checkbox" class="check"> No oil leakage</label>
+    <label><input type="checkbox" class="check"> Coolant level proper</label>
+    <label><input type="checkbox" class="check"> Brake fluid level proper</label>
+    <label><input type="checkbox" class="check"> Battery terminals clean</label>
+    <label><input type="checkbox" class="check"> No loose wires</label>
+  </div>
+
+  <div class="card">
+    <h2>Documents</h2>
+    <label><input type="checkbox" class="check"> Invoice checked</label>
+    <label><input type="checkbox" class="check"> Insurance checked</label>
+    <label><input type="checkbox" class="check"> Registration details checked</label>
+    <label><input type="checkbox" class="check"> Warranty booklet received</label>
+    <label><input type="checkbox" class="check"> Owner manual received</label>
+    <label><input type="checkbox" class="check"> Fastag received</label>
+    <label><input type="checkbox" class="check"> Two keys received</label>
+  </div>
+
+  <div class="card">
+    <h2>Final Road Test</h2>
+    <label><input type="checkbox" class="check"> Odometer reading is acceptable</label>
+    <label><input type="checkbox" class="check"> Steering is straight</label>
+    <label><input type="checkbox" class="check"> No abnormal engine noise</label>
+    <label><input type="checkbox" class="check"> Brakes working properly</label>
+    <label><input type="checkbox" class="check"> Gear shifting smooth</label>
+    <label><input type="checkbox" class="check"> No suspension noise</label>
+  </div>
+
+</div>
+
+<script>
+  const checks = document.querySelectorAll(".check");
+  const checkedCount = document.getElementById("checkedCount");
+  const totalCount = document.getElementById("totalCount");
+
+  totalCount.innerText = checks.length;
+
+  checks.forEach(check => {
+    check.addEventListener("change", updateProgress);
+  });
+
+  function updateProgress() {
+    let count = 0;
+    checks.forEach(check => {
+      if (check.checked) count++;
+    });
+    checkedCount.innerText = count;
+  }
+
+  function checkCarManufacture() {
+    const month = document.getElementById("carMonth").value;
+    const year = document.getElementById("carYear").value;
+    const result = document.getElementById("carResult");
+
+    if (month === "" || year === "") {
+      result.innerHTML = "Please enter month and year.";
+      result.className = "result warning";
+      return;
+    }
+
+    const manufactureDate = new Date(year, month, 1);
+    const today = new Date();
+
+    let monthsOld =
+      (today.getFullYear() - manufactureDate.getFullYear()) * 12 +
+      (today.getMonth() - manufactureDate.getMonth());
+
+    if (monthsOld < 0) {
+      result.innerHTML = "Invalid date. Manufacturing date cannot be in future.";
+      result.className = "result danger";
+    } else if (monthsOld <= 3) {
+      result.innerHTML = `Car is around ${monthsOld} months old. Excellent.`;
+      result.className = "result good";
+    } else if (monthsOld <= 6) {
+      result.innerHTML = `Car is around ${monthsOld} months old. Acceptable.`;
+      result.className = "result warning";
+    } else {
+      result.innerHTML = `Car is around ${monthsOld} months old. Ask dealer for reason or request newer stock.`;
+      result.className = "result danger";
+    }
+  }
+
+  function checkTyreDate() {
+    const code = document.getElementById("tyreCode").value;
+    const result = document.getElementById("tyreResult");
+
+    if (!/^[0-9]{4}$/.test(code)) {
+      result.innerHTML = "Enter valid 4 digit tyre code. Example: 2625";
+      result.className = "result warning";
+      return;
+    }
+
+    const week = parseInt(code.substring(0, 2));
+    const year = parseInt("20" + code.substring(2, 4));
+
+    if (week < 1 || week > 53) {
+      result.innerHTML = "Invalid week number. First two digits should be between 01 and 53.";
+      result.className = "result danger";
+      return;
+    }
+
+    const tyreDate = new Date(year, 0, 1 + (week - 1) * 7);
+    const today = new Date();
+
+    let monthsOld =
+      (today.getFullYear() - tyreDate.getFullYear()) * 12 +
+      (today.getMonth() - tyreDate.getMonth());
+
+    result.innerHTML =
+      `Tyre manufactured in week ${week} of ${year}. Approx age: ${monthsOld} months.`;
+
+    if (monthsOld <= 12) {
+      result.className = "result good";
+      result.innerHTML += "<br>Good for new car.";
+    } else if (monthsOld <= 18) {
+      result.className = "result warning";
+      result.innerHTML += "<br>Acceptable, but check tyre condition carefully.";
+    } else {
+      result.className = "result danger";
+      result.innerHTML += "<br>Too old for new car. Ask dealer for fresher tyres.";
+    }
+  }
+</script>
+
+</body>
+</html>
